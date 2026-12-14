@@ -22,7 +22,7 @@ spec:
   - name: revision
     value: '{{revision}}'
   - name: output-image
-    value: registry-service.kind-registry.svc.cluster.local/default-tenant/mcdowall:{{revision}}
+    value: registry-service.kind-registry/default-tenant/mcdowall:{{revision}}
   - name: dockerfile
     value: Dockerfile
   pipelineSpec:
