@@ -1,0 +1,26 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: release-pipeline
+spec:
+  params:
+    - name: release
+      type: string
+      default: ""
+    - name: releasePlan
+      type: string
+      default: ""
+    - name: snapshot
+      type: string
+      default: ""
+  tasks:
+    - name: echo-resources
+      taskSpec:
+        steps:
+          - name: echo
+            image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+            script: |
+              #!/usr/bin/env bash
+              echo "Release $(params.release)"
+              echo "ReleasePlan $(params.releasePlan)"
+              echo "Snapshot $(params.snapshot)"
